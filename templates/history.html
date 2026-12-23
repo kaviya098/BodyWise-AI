@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History - BodyWise AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .back-btn {
+            background: white;
+            color: #1e3a8a;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #6b7280;
+        }
+
+        .history-card,
+        .chart-card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-card {
+            margin-bottom: 25px;
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-title h3 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .chart-title p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* PERFORMANCE CHART */
+
+        .chart-row {
+            margin-bottom: 22px;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .bar-background {
+            width: 100%;
+            height: 25px;
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .overall-bar {
+            background: #16a34a;
+        }
+
+        .posture-bar {
+            background: #2563eb;
+        }
+
+        .eye-bar {
+            background: #7c3aed;
+        }
+
+        .gesture-bar {
+            background: #ea580c;
+        }
+
+        .chart-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .mode {
+            font-weight: bold;
+        }
+
+        .interview {
+            color: #2563eb;
+        }
+
+        .presentation {
+            color: #7c3aed;
+        }
+
+        .score {
+            font-weight: bold;
+        }
+
+        .overall {
+            font-size: 18px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+            font-size: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 14px;
+            padding-bottom: 25px;
+        }
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .history-card,
+            .chart-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🤖 BodyWise AI</h1>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <div class="title">
+
+            <h2>📊 Analysis History</h2>
+
+            <p>
+                View your previous body language analysis results
+            </p>
+
+        </div>
+
+
+        {% if results %}
+
+
+        <!-- PERFORMANCE SUMMARY -->
+
+        <div class="chart-card">
+
+            <div class="chart-title">
+
+                <h3>📈 Performance Overview</h3>
+
+                <p>
+                    Your latest analysis performance
+                </p>
+
+            </div>
+
+
+            {% set latest = results[0] %}
+
+
+            <!-- OVERALL -->
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+
+                    <span>🏆 Overall Score</span>
+
+                    <span>
+                        {{ latest.overall_score }} / 100
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div class="bar overall-bar"
+                         style="width: {{ latest.overall_score }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- POSTURE -->
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+
+                    <span>🧍 Posture</span>
+
+                    <span>
+                        {{ latest.posture_score }} / 40
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div class="bar posture-bar"
+                         style="width: {{ (latest.posture_score / 40) * 100 }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EYE CONTACT -->
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+
+                    <span>👀 Eye Contact</span>
+
+                    <span>
+                        {{ latest.eye_score }} / 30
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div class="bar eye-bar"
+                         style="width: {{ (latest.eye_score / 30) * 100 }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HAND GESTURE -->
+
+            <div class="chart-row">
+
+                <div class="chart-label">
+
+                    <span>✋ Hand Gesture</span>
+
+                    <span>
+                        {{ latest.gesture_score }} / 30
+                    </span>
+
+                </div>
+
+                <div class="bar-background">
+
+                    <div class="bar gesture-bar"
+                         style="width: {{ (latest.gesture_score / 30) * 100 }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-note">
+
+                Latest saved analysis result
+
+            </div>
+
+        </div>
+
+
+        <!-- HISTORY TABLE -->
+
+        <div class="history-card">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date & Time</th>
+
+                        <th>Mode</th>
+
+                        <th>Posture</th>
+
+                        <th>Eye Contact</th>
+
+                        <th>Hand Gesture</th>
+
+                        <th>Overall Score</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in results %}
+
+                    <tr>
+
+                        <td>
+                            {{ result.created_at }}
+                        </td>
+
+
+                        <td class="mode
+                            {% if result.mode == 'interview' %}
+                                interview
+                            {% elif result.mode == 'presentation' %}
+                                presentation
+                            {% endif %}
+                        ">
+
+                            {% if result.mode == 'interview' %}
+
+                                🎤 Interview
+
+                            {% elif result.mode == 'presentation' %}
+
+                                🧑‍🏫 Presentation
+
+                            {% else %}
+
+                                📝 Practice
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="score">
+                            {{ result.posture_score }} / 40
+                        </td>
+
+
+                        <td class="score">
+                            {{ result.eye_score }} / 30
+                        </td>
+
+
+                        <td class="score">
+                            {{ result.gesture_score }} / 30
+                        </td>
+
+
+                        <td class="overall">
+                            {{ result.overall_score }} / 100
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- NO DATA -->
+
+        <div class="history-card">
+
+            <div class="no-data">
+
+                📭 No analysis results found.
+
+                <br><br>
+
+                Complete an analysis and save your result
+                to see it here.
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <p>
+                BodyWise AI — AI-Based Body Language Analyzer
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

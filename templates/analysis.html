@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BodyWise AI - Analysis</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #234ea5;
+        }
+
+        .logo span {
+            color: #111827;
+        }
+
+        .ai-status {
+            font-size: 13px;
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .page-title p {
+            color: #6b7280;
+        }
+
+        .mode-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mode-badge {
+            background: #eef4ff;
+            color: #234ea5;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .camera-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 25px;
+        }
+
+        .camera-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 640px;
+            margin: auto;
+            position: relative;
+            background: #111827;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        #video {
+            width: 100%;
+            display: block;
+            background: #111827;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #startBtn {
+            background: #234ea5;
+            color: white;
+        }
+
+        #startBtn:hover {
+            background: #193d86;
+        }
+
+        #stopBtn {
+            background: #ef4444;
+            color: white;
+        }
+
+        #stopBtn:hover {
+            background: #dc2626;
+        }
+
+        #saveResultBtn {
+            background: #16a34a;
+            color: white;
+            padding: 13px 28px;
+            margin-top: 22px;
+        }
+
+        #saveResultBtn:hover {
+            background: #15803d;
+        }
+
+        /* DASHBOARD BUTTON */
+
+        .dashboard-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #234ea5;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .dashboard-btn:hover {
+            background: #193d86;
+            transform: translateY(-2px);
+        }
+
+        /* HISTORY BUTTON */
+
+        .history-btn {
+            display: inline-block;
+            margin-top: 15px;
+            margin-left: 8px;
+            padding: 12px 25px;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .history-btn:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 15px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .info-card {
+            background: #eef4ff;
+            border: 1px solid #dbe7ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 20px;
+            color: #234ea5;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin: 30px 0 15px;
+            color: #111827;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .analysis-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .analysis-card h3 {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .analysis-card p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .overall-card {
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        #overallScore {
+            font-size: 48px;
+            font-weight: bold;
+            color: #234ea5;
+            margin: 10px 0;
+        }
+
+        #overallMessage {
+            color: #6b7280;
+        }
+
+        .details-card {
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .score-row {
+            margin-bottom: 22px;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background: #234ea5;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .save-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .performance-card {
+            background: linear-gradient(135deg, #234ea5, #4f73c7);
+            color: white;
+            margin-top: 20px;
+            padding: 28px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        #performanceLevel {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        #performanceMessage {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* PERSONALIZED FEEDBACK */
+
+        .feedback-card {
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .feedback-title h2 {
+            color: #111827;
+            margin-bottom: 7px;
+        }
+
+        .feedback-title p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .feedback-item {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 5px solid #234ea5;
+        }
+
+        .feedback-item h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+            color: #111827;
+        }
+
+        .feedback-item p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .feedback-summary {
+            margin-top: 18px;
+            padding: 17px;
+            background: #eef4ff;
+            border-radius: 12px;
+            text-align: center;
+            color: #234ea5;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .page-title h2 {
+                font-size: 23px;
+            }
+
+            .history-btn {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            BodyWise <span>AI</span>
+        </div>
+
+        <div class="ai-status">
+            ● AI System Ready
+        </div>
+
+    </header>
+
+
+    <div class="container">
+
+        <!-- PAGE TITLE -->
+
+        <div class="page-title">
+
+            <div class="mode-row">
+
+                <h2 id="modeTitle">
+                    Body Language Analysis
+                </h2>
+
+                <span id="modeBadge" class="mode-badge">
+                    Practice Mode
+                </span>
+
+            </div>
+
+            <p id="modeDescription">
+                Analyze your posture, eye contact and hand gestures in real time.
+            </p>
+
+        </div>
+
+
+        <!-- CAMERA -->
+
+        <div class="camera-card">
+
+            <div class="camera-title">
+                🎥 Live Camera Analysis
+            </div>
+
+            <div class="video-wrapper">
+
+                <video
+                    id="video"
+                    autoplay
+                    muted
+                    playsinline>
+                </video>
+
+            </div>
+
+            <div class="controls">
+
+                <button
+                    id="startBtn"
+                    onclick="startCamera()">
+                    ▶ Start Analysis
+                </button>
+
+                <button
+                    id="stopBtn"
+                    onclick="stopCamera()">
+                    ■ Stop Analysis
+                </button>
+
+            </div>
+
+            <div class="status" id="status">
+                Camera is not started.
+            </div>
+
+            <div class="info-card">
+
+                🤖 <strong>AI Detection:</strong>
+
+                The system analyzes your posture, eye contact and hand
+                gestures using real-time computer vision.
+
+            </div>
+
+        </div>
+
+
+        <!-- LIVE ANALYSIS -->
+
+        <h2 class="section-title">
+            Live Analysis
+        </h2>
+
+
+        <div class="analysis-grid">
+
+            <div class="analysis-card">
+
+                <h3>🧍 Posture</h3>
+
+                <p id="posture">
+                    Waiting for camera...
+                </p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>👀 Eye Contact</h3>
+
+                <p id="eyeContact">
+                    Waiting for camera...
+                </p>
+
+            </div>
+
+
+            <div class="analysis-card">
+
+                <h3>✋ Hand Gestures</h3>
+
+                <p id="gestures">
+                    Waiting for camera...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- OVERALL SCORE -->
+
+        <div class="overall-card">
+
+            <h3>
+                Overall Performance
+            </h3>
+
+            <div id="overallScore">
+                0
+            </div>
+
+            <p id="overallMessage">
+                Start the camera to begin your analysis.
+            </p>
+
+        </div>
+
+
+        <!-- SCORE DETAILS -->
+
+        <div class="details-card">
+
+            <h2 class="section-title" style="margin-top:0;">
+                Score Details
+            </h2>
+
+
+            <div class="score-row">
+
+                <div class="score-header">
+
+                    <span>🧍 Posture Score</span>
+
+                    <span id="postureScore">
+                        0 / 40
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="bar"
+                        id="postureBar">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-row">
+
+                <div class="score-header">
+
+                    <span>👀 Eye Contact Score</span>
+
+                    <span id="eyeScore">
+                        0 / 30
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="bar"
+                        id="eyeBar">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-row">
+
+                <div class="score-header">
+
+                    <span>✋ Gesture Score</span>
+
+                    <span id="gestureScore">
+                        0 / 30
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        class="bar"
+                        id="gestureBar">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE RESULT + NAVIGATION -->
+
+        <div class="save-section">
+
+            <button
+                id="saveResultBtn"
+                onclick="saveAnalysisResult()">
+
+                💾 Save Analysis Result
+
+            </button>
+
+            <br>
+
+            <a href="/dashboard" class="dashboard-btn">
+                ← Back to Dashboard
+            </a>
+
+            <a href="/history" class="history-btn">
+                📊 View History
+            </a>
+
+        </div>
+
+
+        <!-- PERFORMANCE -->
+
+        <div class="performance-card">
+
+            <h2 id="performanceLevel">
+                Not Started
+            </h2>
+
+            <p id="performanceMessage">
+                Start the analysis to see your performance level.
+            </p>
+
+        </div>
+
+
+        <!-- PERSONALIZED AI FEEDBACK -->
+
+        <div class="feedback-card">
+
+            <div class="feedback-title">
+
+                <h2>🤖 Personalized AI Feedback</h2>
+
+                <p>
+                    AI-generated suggestions based on your current performance
+                </p>
+
+            </div>
+
+
+            <!-- POSTURE FEEDBACK -->
+
+            <div class="feedback-item">
+
+                <h3>
+                    🧍 Posture Feedback
+                </h3>
+
+                <p id="postureFeedback">
+                    Start the analysis to receive personalized posture feedback.
+                </p>
+
+            </div>
+
+
+            <!-- EYE CONTACT FEEDBACK -->
+
+            <div class="feedback-item">
+
+                <h3>
+                    👀 Eye Contact Feedback
+                </h3>
+
+                <p id="eyeFeedback">
+                    Start the analysis to receive personalized eye contact feedback.
+                </p>
+
+            </div>
+
+
+            <!-- GESTURE FEEDBACK -->
+
+            <div class="feedback-item">
+
+                <h3>
+                    ✋ Hand Gesture Feedback
+                </h3>
+
+                <p id="gestureFeedback">
+                    Start the analysis to receive personalized gesture feedback.
+                </p>
+
+            </div>
+
+
+            <!-- OVERALL FEEDBACK -->
+
+            <div class="feedback-summary">
+
+                <span id="overallFeedback">
+                    Complete the analysis to receive your personalized AI feedback.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        BodyWise AI © 2026 |
+        AI-Based Body Language Analyzer
+
+    </footer>
+
+
+    <!-- MEDIAPIPE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+
+    <!-- WORKING POSE.JS -->
+
+    <script src="{{ url_for('static', filename='pose.js') }}"></script>
+
+
+    <!-- MODE SCRIPT -->
+
+    <script>
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const mode =
+            urlParams.get("mode");
+
+
+        const modeTitle =
+            document.getElementById("modeTitle");
+
+        const modeBadge =
+            document.getElementById("modeBadge");
+
+        const modeDescription =
+            document.getElementById("modeDescription");
+
+
+        if (mode === "interview") {
+
+            modeTitle.innerText =
+                "Interview Body Language Analysis";
+
+            modeBadge.innerText =
+                "🎤 Interview Mode";
+
+            modeDescription.innerText =
+                "Practice your interview and improve posture, eye contact and hand gestures.";
+
+        }
+
+        else if (mode === "presentation") {
+
+            modeTitle.innerText =
+                "Presentation Body Language Analysis";
+
+            modeBadge.innerText =
+                "📊 Presentation Mode";
+
+            modeDescription.innerText =
+                "Practice your presentation and improve confidence, posture and gestures.";
+
+        }
+
+        else {
+
+            modeTitle.innerText =
+                "Body Language Analysis";
+
+            modeBadge.innerText =
+                "Practice Mode";
+
+            modeDescription.innerText =
+                "Analyze your posture, eye contact and hand gestures in real time.";
+
+        }
+
+
+        function getModeFeedback() {
+
+            if (mode === "interview") {
+
+                return {
+                    title: "Interview Performance",
+                    message:
+                        "Focus on eye contact, confident posture and controlled hand gestures."
+                };
+
+            }
+
+
+            if (mode === "presentation") {
+
+                return {
+                    title: "Presentation Performance",
+                    message:
+                        "Focus on upright posture, natural hand movement and facing the audience."
+                };
+
+            }
+
+
+            return {
+                title: "Body Language Performance",
+                message:
+                    "Maintain good posture, eye contact and controlled gestures."
+            };
+
+        }
+
+    </script>
+
+
+    <!-- CAMERA CONTROL -->
+
+    <script>
+
+        let stream = null;
+
+
+        async function startCamera() {
+
+            try {
+
+                stream =
+                    await navigator.mediaDevices.getUserMedia({
+
+                        video: {
+                            width: 640,
+                            height: 360
+                        },
+
+                        audio: false
+
+                    });
+
+
+                const video =
+                    document.getElementById("video");
+
+
+                video.srcObject =
+                    stream;
+
+
+                await video.play();
+
+
+                document.getElementById("status").innerText =
+                    "Camera started. AI analysis is running...";
+
+
+                document.getElementById("posture").innerText =
+                    "Detecting posture...";
+
+
+                document.getElementById("eyeContact").innerText =
+                    "Detecting eye contact...";
+
+
+                document.getElementById("gestures").innerText =
+                    "Detecting hand gestures...";
+
+
+                if (typeof loadPoseModel === "function") {
+
+                    loadPoseModel();
+
+                }
+
+
+                const feedback =
+                    getModeFeedback();
+
+
+                document.getElementById(
+                    "performanceLevel"
+                ).innerText =
+                    feedback.title;
+
+
+                document.getElementById(
+                    "performanceMessage"
+                ).innerText =
+                    feedback.message;
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+
+                document.getElementById("status").innerText =
+                    "❌ Camera access denied or unavailable.";
+
+
+                alert(
+                    "Please allow camera permission and try again."
+                );
+
+            }
+
+        }
+
+
+        function stopCamera() {
+
+            if (stream) {
+
+                stream
+                    .getTracks()
+                    .forEach(track => track.stop());
+
+                stream = null;
+
+            }
+
+
+            const video =
+                document.getElementById("video");
+
+
+            video.srcObject = null;
+
+
+            document.getElementById("status").innerText =
+                "Camera stopped.";
+
+
+            document.getElementById("posture").innerText =
+                "Camera stopped.";
+
+
+            document.getElementById("eyeContact").innerText =
+                "Camera stopped.";
+
+
+            document.getElementById("gestures").innerText =
+                "Camera stopped.";
+
+        }
+
+    </script>
+
+
+    <!-- PERSONALIZED FEEDBACK -->
+
+    <script>
+
+        function updatePersonalizedFeedback() {
+
+            const posture =
+                parseFloat(
+                    document.getElementById("postureScore").innerText
+                );
+
+
+            const eye =
+                parseFloat(
+                    document.getElementById("eyeScore").innerText
+                );
+
+
+            const gesture =
+                parseFloat(
+                    document.getElementById("gestureScore").innerText
+                );
+
+
+            const overall =
+                parseFloat(
+                    document.getElementById("overallScore").innerText
+                );
+
+
+            if (
+                isNaN(posture) ||
+                isNaN(eye) ||
+                isNaN(gesture)
+            ) {
+
+                return;
+
+            }
+
+
+            /* POSTURE */
+
+            let postureText = "";
+
+
+            if (posture >= 36) {
+
+                postureText =
+                    "Excellent posture! Your body position is stable and confident. Keep maintaining this posture.";
+
+            }
+
+            else if (posture >= 28) {
+
+                postureText =
+                    "Your posture is good. Try to keep your shoulders straight and maintain a comfortable upright position.";
+
+            }
+
+            else if (posture >= 20) {
+
+                postureText =
+                    "Your posture needs some improvement. Avoid leaning and try to keep your shoulders balanced.";
+
+            }
+
+            else {
+
+                postureText =
+                    "Your posture needs improvement. Sit or stand upright and keep your shoulders balanced.";
+
+            }
+
+
+            /* EYE CONTACT */
+
+            let eyeText = "";
+
+
+            if (eye >= 27) {
+
+                eyeText =
+                    "Excellent eye contact! You are maintaining strong visual attention toward the camera.";
+
+            }
+
+            else if (eye >= 21) {
+
+                eyeText =
+                    "Your eye contact is good. Try to maintain eye contact consistently throughout the session.";
+
+            }
+
+            else if (eye >= 15) {
+
+                eyeText =
+                    "Your eye contact needs improvement. Look toward the camera more frequently.";
+
+            }
+
+            else {
+
+                eyeText =
+                    "Try to maintain better eye contact. Avoid looking down or away for long periods.";
+
+            }
+
+
+            /* GESTURE */
+
+            let gestureText = "";
+
+
+            if (gesture >= 27) {
+
+                gestureText =
+                    "Excellent hand gestures! Your movements are natural and controlled.";
+
+            }
+
+            else if (gesture >= 21) {
+
+                gestureText =
+                    "Your hand gestures are good. Continue using natural and controlled movements.";
+
+            }
+
+            else if (gesture >= 15) {
+
+                gestureText =
+                    "Your gestures are moderate. Try to use natural hand movements while speaking.";
+
+            }
+
+            else {
+
+                gestureText =
+                    "Your hand gestures need improvement. Try using simple, natural movements to express your points.";
+
+            }
+
+
+            /* UPDATE TEXT */
+
+            document.getElementById(
+                "postureFeedback"
+            ).innerText =
+                postureText;
+
+
+            document.getElementById(
+                "eyeFeedback"
+            ).innerText =
+                eyeText;
+
+
+            document.getElementById(
+                "gestureFeedback"
+            ).innerText =
+                gestureText;
+
+
+            /* OVERALL FEEDBACK */
+
+            let overallText = "";
+
+
+            if (overall >= 80) {
+
+                overallText =
+                    "🏆 Excellent performance! Your body language is strong and confident. Keep practicing to maintain this level.";
+
+            }
+
+            else if (overall >= 60) {
+
+                overallText =
+                    "👍 Good performance! Your body language is on the right track. Continue practicing the areas mentioned above.";
+
+            }
+
+            else if (overall >= 40) {
+
+                overallText =
+                    "📈 Average performance. Focus on the feedback above and practice regularly to improve.";
+
+            }
+
+            else {
+
+                overallText =
+                    "💪 Your body language needs improvement. Don't worry—practice regularly and use the feedback to improve.";
+
+            }
+
+
+            document.getElementById(
+                "overallFeedback"
+            ).innerText =
+                overallText;
+
+        }
+
+
+        setInterval(
+            updatePersonalizedFeedback,
+            1000
+        );
+
+    </script>
+
+
+    <!-- SAVE ANALYSIS RESULT -->
+
+    <script>
+
+        async function saveAnalysisResult() {
+
+            const postureElement =
+                document.getElementById("postureScore");
+
+
+            const eyeElement =
+                document.getElementById("eyeScore");
+
+
+            const gestureElement =
+                document.getElementById("gestureScore");
+
+
+            const posture =
+                parseFloat(postureElement.innerText);
+
+
+            const eye =
+                parseFloat(eyeElement.innerText);
+
+
+            const gesture =
+                parseFloat(gestureElement.innerText);
+
+
+            if (
+                isNaN(posture) ||
+                isNaN(eye) ||
+                isNaN(gesture)
+            ) {
+
+                alert(
+                    "Please start the camera and complete the analysis first."
+                );
+
+                return;
+
+            }
+
+
+            const saveButton =
+                document.getElementById("saveResultBtn");
+
+
+            saveButton.disabled = true;
+
+
+            saveButton.innerText =
+                "Saving...";
+
+
+            try {
+
+                const response =
+                    await fetch("/save_result", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            mode: mode || "practice",
+
+                            posture: posture,
+
+                            eye: eye,
+
+                            gesture: gesture
+
+                        })
+
+                    });
+
+
+                const data =
+                    await response.json();
+
+
+                if (data.success) {
+
+                    saveButton.innerText =
+                        "✅ Result Saved";
+
+
+                    saveButton.style.background =
+                        "#15803d";
+
+
+                    alert(
+                        "✅ Analysis result saved successfully!"
+                    );
+
+                }
+
+                else {
+
+                    saveButton.disabled = false;
+
+
+                    saveButton.innerText =
+                        "💾 Save Analysis Result";
+
+
+                    alert(
+                        "❌ " + data.message
+                    );
+
+                }
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Save Error:",
+                    error
+                );
+
+
+                saveButton.disabled = false;
+
+
+                saveButton.innerText =
+                    "💾 Save Analysis Result";
+
+
+                alert(
+                    "❌ Could not save the result."
+                );
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BodyWise AI | Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           LAYOUT
+        ========================= */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            width: 255px;
+            min-height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 26px 18px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #4f6df5, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(79, 109, 245, 0.25);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6b7280;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            border-radius: 10px;
+            color: #b8c0cc;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #1f2937;
+            color: white;
+        }
+
+        .nav a.active {
+            box-shadow: inset 3px 0 0 #667eea;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .ai-status {
+            background: #192235;
+            border: 1px solid #29344a;
+            padding: 15px;
+            border-radius: 13px;
+            margin-bottom: 15px;
+        }
+
+        .status-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+        }
+
+        .ai-status p {
+            font-size: 11px;
+            color: #8d98aa;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .logout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 14px;
+            color: #fca5a5;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 28px 38px 35px;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .page-label {
+            font-size: 13px;
+            color: #8b95a7;
+            margin-bottom: 5px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e4e8ef;
+            background: white;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: linear-gradient(120deg, #1e3a8a, #4338ca 55%, #6d28d9);
+            border-radius: 22px;
+            padding: 32px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 26px;
+            box-shadow: 0 15px 35px rgba(67, 56, 202, 0.18);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            right: 70px;
+            top: -110px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.10);
+            right: -40px;
+            bottom: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.16);
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #dbe4ff;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            margin-top: 22px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .hero-btn.primary {
+            background: white;
+            color: #3730a3;
+        }
+
+        .hero-btn.secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            color: #172033;
+        }
+
+        .section-heading span {
+            font-size: 12px;
+            color: #8b95a7;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8ebf1;
+            border-radius: 16px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(17,24,39,0.07);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            background: #eef2ff;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: #ecfdf5;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #fff7ed;
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: #f5f3ff;
+        }
+
+        .stat-info small {
+            display: block;
+            color: #8b95a7;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info strong {
+            font-size: 17px;
+            color: #111827;
+        }
+
+        /* =========================
+           PERFORMANCE CHART
+        ========================= */
+
+        .performance-panel {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 19px;
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 18px rgba(17,24,39,0.03);
+        }
+
+        .performance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .performance-header h3 {
+            font-size: 17px;
+            color: #172033;
+            margin-bottom: 5px;
+        }
+
+        .performance-header p {
+            font-size: 11px;
+            color: #8b95a7;
+        }
+
+        .progress-badge {
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 310px;
+        }
+
+        .no-data {
+            height: 310px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #8b95a7;
+        }
+
+        .no-data-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .no-data strong {
+            font-size: 15px;
+            color: #374151;
+            margin-bottom: 6px;
+        }
+
+        .no-data span {
+            font-size: 11px;
+        }
+
+        /* =========================
+           PRACTICE CARDS
+        ========================= */
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .practice-card {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 19px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .practice-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(17,24,39,0.08);
+            border-color: #d7dcf0;
+        }
+
+        .practice-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            right: -55px;
+            top: -55px;
+            background: #f3f4ff;
+        }
+
+        .practice-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .practice-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: #eef2ff;
+        }
+
+        .presentation .practice-icon {
+            background: #f3e8ff;
+        }
+
+        .practice-tag {
+            font-size: 10px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .practice-card h3 {
+            font-size: 18px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .practice-card p {
+            color: #7b8494;
+            font-size: 13px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            max-width: 430px;
+        }
+
+        .practice-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .practice-features {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            font-size: 10px;
+            background: #f8fafc;
+            border: 1px solid #edf0f4;
+            padding: 5px 8px;
+            border-radius: 7px;
+            color: #667085;
+        }
+
+        .start-btn {
+            padding: 10px 15px;
+            border-radius: 9px;
+            background: #3155d9;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .presentation .start-btn {
+            background: #7c3aed;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           BOTTOM GRID
+        ========================= */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 18px;
+            padding: 22px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h3 {
+            font-size: 15px;
+        }
+
+        .view-link {
+            color: #4f46e5;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Recent Activity */
+
+        .activity {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #eef2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-info strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .activity-info span {
+            color: #929aaa;
+            font-size: 10px;
+        }
+
+        .activity-status {
+            font-size: 10px;
+            font-weight: 600;
+            color: #16a34a;
+            background: #f0fdf4;
+            padding: 5px 8px;
+            border-radius: 20px;
+        }
+
+        /* AI Coach */
+
+        .coach {
+            background: linear-gradient(145deg, #f5f3ff, #eef2ff);
+            border: 1px solid #e0e4ff;
+            border-radius: 13px;
+            padding: 17px;
+        }
+
+        .coach-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .coach-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coach-head strong {
+            font-size: 13px;
+        }
+
+        .coach-head span {
+            display: block;
+            font-size: 10px;
+            color: #7c8495;
+            margin-top: 2px;
+        }
+
+        .coach p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #5c6474;
+        }
+
+        .coach-tip {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 9px;
+            font-size: 11px;
+            color: #4b5563;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+            color: #9aa2b1;
+            font-size: 10px;
+            margin-top: 30px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 850px) {
+
+            .sidebar {
+                width: 75px;
+                padding: 20px 10px;
+            }
+
+            .brand-text,
+            .menu-title,
+            .nav a span,
+            .ai-status,
+            .logout span {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0 0 25px;
+            }
+
+            .nav a {
+                justify-content: center;
+                padding: 13px;
+            }
+
+            .logout {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .main {
+                padding: 17px;
+            }
+
+            .page-title {
+                font-size: 20px;
+            }
+
+            .notification {
+                display: none;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-footer {
+                align-items: flex-end;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .start-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .performance-header {
+                flex-direction: column;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .sidebar {
+                width: 62px;
+            }
+
+            .main {
+                margin-left: 62px;
+                width: calc(100% - 62px);
+                padding: 12px;
+            }
+
+            .hero {
+                border-radius: 16px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-btn {
+                justify-content: center;
+            }
+
+            .practice-card {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                B
+            </div>
+
+            <div class="brand-text">
+                <h2>BodyWise AI</h2>
+
+                <span>
+                    AI Communication Coach
+                </span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            Workspace
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="/dashboard" class="active">
+
+                <div class="nav-icon">
+                    ⌂
+                </div>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="/history">
+
+                <div class="nav-icon">
+                    ◷
+                </div>
+
+                <span>
+                    Analysis History
+                </span>
+
+            </a>
+
+
+            <a href="/report">
+
+                <div class="nav-icon">
+                    ▤
+                </div>
+
+                <span>
+                    Latest Report
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-status">
+
+                <div class="status-top">
+
+                    <div class="status-dot"></div>
+
+                    AI System Online
+
+                </div>
+
+                <p>
+                    BodyWise AI is ready to analyze your posture,
+                    eye contact and gestures.
+                </p>
+
+            </div>
+
+
+            <a href="/logout" class="logout">
+
+                <div class="nav-icon">
+                    ↪
+                </div>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- ================= TOP BAR ================= -->
+
+        <div class="topbar">
+
+            <div>
+
+                <div class="page-label">
+                    Workspace / Dashboard
+                </div>
+
+                <div class="page-title">
+                    Personal Dashboard
+                </div>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="notification">
+                    🔔
+                </div>
+
+                <div class="profile-avatar">
+                    {{ name[0]|upper }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+
+                    <span>✦</span>
+
+                    AI COMMUNICATION ANALYSIS
+
+                </div>
+
+
+                <h1>
+                    Welcome back, {{ name }} 👋
+                </h1>
+
+
+                <p>
+                    Improve your interview and presentation skills
+                    using AI-powered analysis of your posture,
+                    eye contact and hand gestures.
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a href="/analysis?mode=interview"
+                       class="hero-btn primary">
+
+                        🎯 Start Interview Practice
+
+                    </a>
+
+
+                    <a href="/analysis?mode=presentation"
+                       class="hero-btn secondary">
+
+                        🎤 Practice Presentation
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="section-heading">
+
+            <h2>
+                Platform Overview
+            </h2>
+
+            <span>
+                AI-powered analysis system
+            </span>
+
+        </div>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🧠
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Analysis Engine
+                    </small>
+
+                    <strong>
+                        Real-Time AI
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👁️
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Skills Analyzed
+                    </small>
+
+                    <strong>
+                        3 Skills
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Scoring System
+                    </small>
+
+                    <strong>
+                        100 Points
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Practice Modes
+                    </small>
+
+                    <strong>
+                        2 Modes
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PERFORMANCE PROGRESS
+        ===================================================== -->
+
+        <div class="section-heading">
+
+            <h2>
+                Performance Progress
+            </h2>
+
+            <span>
+                Your improvement over time
+            </span>
+
+        </div>
+
+
+        <section class="performance-panel">
+
+            <div class="performance-header">
+
+                <div>
+
+                    <h3>
+                        AI Performance Tracking 📈
+                    </h3>
+
+                    <p>
+                        Compare your posture, eye contact,
+                        gestures and overall performance
+                        across your analysis sessions.
+                    </p>
+
+                </div>
+
+
+                <div class="progress-badge"
+                     id="sessionCount">
+
+                    Loading...
+
+                </div>
+
+            </div>
+
+
+            <div id="chartArea">
+
+                <div class="chart-container">
+
+                    <canvas id="performanceChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div id="noDataMessage"
+                 class="no-data"
+                 style="display:none;">
+
+                <div class="no-data-icon">
+                    📊
+                </div>
+
+                <strong>
+                    No performance data yet
+                </strong>
+
+                <span>
+                    Complete your first analysis to see
+                    your progress here.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRACTICE ================= -->
+
+        <div class="section-heading">
+
+            <h2>
+                Practice & Improve
+            </h2>
+
+            <span>
+                Choose your training mode
+            </span>
+
+        </div>
+
+
+        <section class="practice-grid">
+
+
+            <!-- INTERVIEW -->
+
+            <div class="practice-card">
+
+                <div class="practice-top">
+
+                    <div class="practice-icon">
+                        💼
+                    </div>
+
+                    <div class="practice-tag">
+                        INTERVIEW MODE
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Interview Practice
+                </h3>
+
+
+                <p>
+                    Practice professional interview body language
+                    and receive AI feedback on your posture,
+                    eye contact and hand movements.
+                </p>
+
+
+                <div class="practice-footer">
+
+                    <div class="practice-features">
+
+                        <span class="feature">
+                            Posture
+                        </span>
+
+                        <span class="feature">
+                            Eye Contact
+                        </span>
+
+                        <span class="feature">
+                            Gestures
+                        </span>
+
+                    </div>
+
+
+                    <a href="/analysis?mode=interview"
+                       class="start-btn">
+
+        
+
+                        Start →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRESENTATION -->
+
+            <div class="practice-card presentation">
+
+                <div class="practice-top">
+
+                    <div class="practice-icon">
+                        🎤
+                    </div>
+
+                    <div class="practice-tag">
+                        PRESENTATION MODE
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Presentation Practice
+                </h3>
+
+
+                <p>
+                    Build confident presentation skills by
+                    analyzing your body movement, eye contact
+                    and overall communication presence.
+                </p>
+
+
+                <div class="practice-footer">
+
+                    <div class="practice-features">
+
+                        <span class="feature">
+                            Posture
+                        </span>
+
+                        <span class="feature">
+                            Eye Contact
+                        </span>
+
+                        <span class="feature">
+                            Gestures
+                        </span>
+
+                    </div>
+
+
+                    <a href="/analysis?mode=presentation"
+                       class="start-btn">
+
+                        Start →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOTTOM ================= -->
+
+        <section class="bottom-grid">
+
+
+            <!-- RECENT ACTIVITY -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>
+                        Recent Activity
+                    </h3>
+
+                    <a href="/history"
+                       class="view-link">
+
+                        View History →
+
+                    </a>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🎯
+                    </div>
+
+
+                    <div class="activity-info">
+
+                        <strong>
+                            Interview Analysis
+                        </strong>
+
+                        <span>
+                            AI body language evaluation
+                        </span>
+
+                    </div>
+
+                    <div class="activity-status">
+                        Ready
+                    </div>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🎤
+                    </div>
+
+
+                    <div class="activity-info">
+
+                        <strong>
+                            Presentation Analysis
+                        </strong>
+
+                        <span>
+                            Posture & gesture evaluation
+                        </span>
+
+                    </div>
+
+                    <div class="activity-status">
+                        Ready
+                    </div>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        📊
+                    </div>
+
+
+                    <div class="activity-info">
+
+                        <strong>
+                            Performance Report
+                        </strong>
+
+                        <span>
+                            Review your latest AI results
+                        </span>
+
+                    </div>
+
+
+                    <a href="/report"
+                       class="view-link">
+
+                        Open
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI COACH -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>
+                        AI Coach
+                    </h3>
+
+                    <span class="view-link">
+                        Smart Tips
+                    </span>
+
+                </div>
+
+
+                <div class="coach">
+
+                    <div class="coach-head">
+
+                        <div class="coach-icon">
+                            ✦
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                                BodyWise AI Coach
+                            </strong>
+
+                            <span>
+                                Personalized guidance
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        Your body language plays an important role
+                        in communication. Maintain a natural posture,
+                        look toward the camera and use controlled
+                        hand movements.
+                    </p>
+
+
+                    
+<div class="coach-tip">
+
+    💡 <strong>Practice Tip:</strong>
+
+    Keep your shoulders relaxed and maintain
+    comfortable eye contact.
+
+</div>
+
+<a href="{{ url_for('chatbot_page') }}"
+   class="start-btn"
+   style="display:block; text-align:center; margin-top:15px;">
+
+    🤖 Open AI Smart Assistant →
+
+</a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <div class="footer">
+
+            © 2026 BodyWise AI · AI-Based Body Language Analyzer
+            for Interview & Presentation Skills
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     PERFORMANCE CHART JAVASCRIPT
+===================================================== -->
+
+<script>
+
+let performanceChart = null;
+
+
+/* =========================================
+   LOAD PERFORMANCE DATA
+========================================= */
+
+async function loadPerformanceData() {
+
+    const sessionCount =
+        document.getElementById("sessionCount");
+
+    const chartArea =
+        document.getElementById("chartArea");
+
+    const noDataMessage =
+        document.getElementById("noDataMessage");
+
+    try {
+
+        const response =
+            await fetch("/progress_data", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server returned " + response.status
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            sessionCount.textContent = "Login Required";
+
+            chartArea.style.display = "none";
+
+            noDataMessage.style.display = "flex";
+
+            return;
+        }
+
+
+        const results =
+            Array.isArray(data.results)
+                ? data.results
+                : [];
+
+
+        /* =========================================
+           NO DATA
+        ========================================= */
+
+        if (results.length === 0) {
+
+            sessionCount.textContent =
+                "0 Sessions";
+
+            chartArea.style.display =
+                "none";
+
+            noDataMessage.style.display =
+                "flex";
+
+            return;
+        }
+
+
+        /* =========================================
+           SHOW CHART
+        ========================================= */
+
+        chartArea.style.display =
+            "block";
+
+        noDataMessage.style.display =
+            "none";
+
+
+        /* =========================================
+           SESSION COUNT
+        ========================================= */
+
+        sessionCount.textContent =
+            results.length +
+            (
+                results.length === 1
+                    ? " Session"
+                    : " Sessions"
+            );
+
+
+        /* =========================================
+           PREPARE DATA
+        ========================================= */
+
+        const labels =
+            results.map(item =>
+                item.date || ""
+            );
+
+
+        const overallScores =
+            results.map(item =>
+                Number(item.overall_score) || 0
+            );
+
+
+        const postureScores =
+            results.map(item =>
+                Number(item.posture_score) || 0
+            );
+
+
+        const eyeScores =
+            results.map(item =>
+                Number(item.eye_score) || 0
+            );
+
+
+        const gestureScores =
+            results.map(item =>
+                Number(item.gesture_score) || 0
+            );
+
+
+        /* =========================================
+           GET CANVAS
+        ========================================= */
+
+        const canvas =
+            document.getElementById(
+                "performanceChart"
+            );
+
+
+        if (!canvas) {
+
+            throw new Error(
+                "Performance chart canvas not found"
+            );
+
+        }
+
+
+        const ctx =
+            canvas.getContext("2d");
+
+
+        /* =========================================
+           DESTROY OLD CHART
+        ========================================= */
+
+        if (performanceChart) {
+
+            performanceChart.destroy();
+
+            performanceChart = null;
+
+        }
+
+
+        /* =========================================
+           CREATE CHART
+        ========================================= */
+
+        performanceChart =
+            new Chart(ctx, {
+
+                type: "line",
+
+                data: {
+
+                    labels: labels,
+
+                    datasets: [
+
+                        {
+                            label: "Overall Score",
+
+                            data: overallScores,
+
+                            borderWidth: 3,
+
+                            tension: 0.4,
+
+                            fill: false,
+
+                            pointRadius: 5,
+
+                            pointHoverRadius: 7
+                        },
+
+
+                        {
+                            label: "Posture",
+
+                            data: postureScores,
+
+                            borderWidth: 2,
+
+                            tension: 0.4,
+
+                            fill: false,
+
+                            pointRadius: 4,
+
+                            pointHoverRadius: 6
+                        },
+
+
+                        {
+                            label: "Eye Contact",
+
+                            data: eyeScores,
+
+                            borderWidth: 2,
+
+                            tension: 0.4,
+
+                            fill: false,
+
+                            pointRadius: 4,
+
+                            pointHoverRadius: 6
+                        },
+
+
+                        {
+                            label: "Gestures",
+
+                            data: gestureScores,
+
+                            borderWidth: 2,
+
+                            tension: 0.4,
+
+                            fill: false,
+
+                            pointRadius: 4,
+
+                            pointHoverRadius: 6
+                        }
+
+                    ]
+
+                },
+
+
+                options: {
+
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+
+                    interaction: {
+
+                        mode: "index",
+
+                        intersect: false
+
+                    },
+
+
+                    plugins: {
+
+                        legend: {
+
+                            position: "bottom",
+
+                            labels: {
+
+                                usePointStyle: true,
+
+                                padding: 18,
+
+                                font: {
+
+                                    size: 11
+
+                                }
+
+                            }
+
+                        },
+
+
+                        tooltip: {
+
+                            backgroundColor: "#111827",
+
+                            padding: 12,
+
+                            titleFont: {
+
+                                size: 12
+
+                            },
+
+                            bodyFont: {
+
+                                size: 11
+
+                            },
+
+                            callbacks: {
+
+                                label: function(context) {
+
+                                    return (
+                                        context.dataset.label +
+                                        ": " +
+                                        context.parsed.y.toFixed(1)
+                                    );
+
+                                }
+
+                            }
+
+                        }
+
+                    },
+
+
+                    scales: {
+
+                        y: {
+
+                            min: 0,
+
+                            max: 100,
+
+                            beginAtZero: true,
+
+                            ticks: {
+
+                                stepSize: 20,
+
+                                font: {
+
+                                    size: 10
+
+                                }
+
+                            },
+
+                            title: {
+
+                                display: true,
+
+                                text: "Score",
+
+                                font: {
+
+                                    size: 11
+
+                                }
+
+                            },
+
+                            grid: {
+
+                                color: "#eef0f4"
+
+                            }
+
+                        },
+
+
+                        x: {
+
+                            ticks: {
+
+                                font: {
+
+                                    size: 9
+
+                                },
+
+                                maxRotation: 45,
+
+                                minRotation: 0
+
+                            },
+
+                            grid: {
+
+                                display: false
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Performance chart error:",
+            error
+        );
+
+
+        sessionCount.textContent =
+            "Chart Error";
+
+
+        chartArea.style.display =
+            "none";
+
+
+        noDataMessage.style.display =
+            "flex";
+
+    }
+
+}
+
+
+/* =========================================
+   LOAD WHEN PAGE OPENS
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadPerformanceData
+);
+
+</script>
+
+
+</body>
+
+</html>

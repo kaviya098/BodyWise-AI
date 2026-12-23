@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyWise AI - Final Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .report {
+            background: white;
+            padding: 38px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.07);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e5eaf2;
+        }
+
+        .header h1 {
+            color: #2453ad;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .user-info {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f5f8fd;
+            border-radius: 13px;
+            line-height: 1.9;
+        }
+
+        .mode {
+            display: inline-block;
+            background: #e8efff;
+            color: #2453ad;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section h2 {
+            font-size: 23px;
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .score-card {
+            background: #f5f8fd;
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #edf0f6;
+        }
+
+        .score-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .score {
+            font-size: 29px;
+            font-weight: bold;
+            color: #2453ad;
+        }
+
+        .overall {
+            margin-top: 25px;
+            padding: 32px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #234ea5, #547bd0);
+            color: white;
+            text-align: center;
+        }
+
+        .overall h2 {
+            color: white;
+        }
+
+        .overall-score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .feedback {
+            background: #f6f8fc;
+            padding: 19px;
+            border-left: 5px solid #315db5;
+            border-radius: 10px;
+            margin-bottom: 13px;
+            line-height: 1.6;
+        }
+
+        .feedback h3 {
+            margin-bottom: 7px;
+        }
+
+        .feedback p {
+            color: #64748b;
+        }
+
+        .recommendation {
+            margin-top: 18px;
+            padding: 20px;
+            background: #edf3ff;
+            color: #234ea5;
+            border-radius: 12px;
+            line-height: 1.7;
+        }
+
+        .area-card {
+            background: #f7f9fd;
+            border: 1px solid #e7ecf5;
+            padding: 20px;
+            border-radius: 13px;
+            margin-bottom: 14px;
+        }
+
+        .area-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2854ac, #6489df);
+            border-radius: 20px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #e8efff;
+            color: #2453ad;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-card {
+            padding: 22px;
+            border-radius: 13px;
+            background: #f7f9fd;
+            border: 1px solid #e7ecf5;
+        }
+
+        .info-card h3 {
+            margin-bottom: 14px;
+        }
+
+        .info-card ul,
+        .plan-card ul {
+            padding-left: 20px;
+            line-height: 1.9;
+            color: #526176;
+        }
+
+        .strength {
+            border-top: 4px solid #16a36a;
+        }
+
+        .weakness {
+            border-top: 4px solid #e5a13b;
+        }
+
+        .plan-card {
+            background: #f7f9fd;
+            border: 1px solid #e7ecf5;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 15px;
+        }
+
+        .plan-card h3 {
+            color: #2453ad;
+            margin-bottom: 12px;
+        }
+
+        .suggestion-card {
+            background: #f7f9fd;
+            border: 1px solid #e7ecf5;
+            border-left: 4px solid #547bd0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 13px;
+        }
+
+        .suggestion-card h3 {
+            color: #2453ad;
+            margin-bottom: 10px;
+        }
+
+        .suggestion-card ul {
+            padding-left: 20px;
+            color: #526176;
+            line-height: 1.9;
+        }
+
+        /* PROGRESS TRACKING */
+
+        .progress-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 22px;
+            background: #edf3ff;
+            border-radius: 13px;
+            margin-bottom: 18px;
+        }
+
+        .progress-summary h3 {
+            color: #234ea5;
+            margin-bottom: 5px;
+        }
+
+        .progress-summary p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .trend {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #e0f5e9;
+            color: #16834d;
+        }
+
+        .trend.down {
+            background: #fff0ed;
+            color: #c24132;
+        }
+
+        .trend.same {
+            background: #fff7df;
+            color: #946200;
+        }
+
+        .change-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+            margin-top: 15px;
+        }
+
+        .change-item {
+            padding: 20px 12px;
+            background: #f7f9fd;
+            border: 1px solid #e7ecf5;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .change-item p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .change-item strong {
+            font-size: 23px;
+        }
+
+        .positive {
+            color: #16834d;
+        }
+
+        .negative {
+            color: #c24132;
+        }
+
+        .neutral {
+            color: #64748b;
+        }
+
+        .empty-message {
+            color: #64748b;
+            background: #f7f9fd;
+            padding: 20px;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        button {
+            padding: 13px 23px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .print-btn {
+            background: #2453ad;
+            color: white;
+        }
+
+        .back-btn {
+            background: #e5eaf2;
+            color: #172554;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .score-grid,
+            .info-grid,
+            .change-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report {
+                padding: 22px;
+            }
+
+            .overall-score {
+                font-size: 38px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .section h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0;
+            }
+
+            .buttons {
+                display: none;
+            }
+
+            .report {
+                box-shadow: none;
+                padding: 15px;
+            }
+
+            .section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="report">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🤖 BodyWise AI</h1>
+        <p>AI-Based Body Language Analysis Report</p>
+    </div>
+
+    <!-- USER INFORMATION -->
+    <div class="user-info">
+        <p><strong>User:</strong> {{ session.get("user_name", "User") }}</p>
+        <p><strong>Date:</strong> {{ report_date }}</p>
+        <span class="mode">{{ mode|capitalize }} Mode</span>
+    </div>
+
+    <!-- PERFORMANCE SCORES -->
+    <div class="section">
+        <h2>📊 Performance Scores</h2>
+
+        <div class="score-grid">
+            <div class="score-card">
+                <h3>🧍 Posture</h3>
+                <div class="score">{{ posture_score }}/40</div>
+            </div>
+
+            <div class="score-card">
+                <h3>👀 Eye Contact</h3>
+                <div class="score">{{ eye_score }}/30</div>
+            </div>
+
+            <div class="score-card">
+                <h3>✋ Hand Gesture</h3>
+                <div class="score">{{ gesture_score }}/30</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERALL PERFORMANCE -->
+    <div class="overall">
+        <h2>Overall Performance</h2>
+        <div class="overall-score">{{ overall_score }}/100</div>
+        <p>{{ performance_level }}</p>
+    </div>
+
+    <!-- AI FEEDBACK -->
+    <div class="section">
+        <h2>🤖 Personalized AI Feedback</h2>
+
+        <div class="feedback">
+            <h3>🧍 Posture</h3>
+            <p>{{ posture_feedback }}</p>
+        </div>
+
+        <div class="feedback">
+            <h3>👀 Eye Contact</h3>
+            <p>{{ eye_feedback }}</p>
+        </div>
+
+        <div class="feedback">
+            <h3>✋ Hand Gestures</h3>
+            <p>{{ gesture_feedback }}</p>
+        </div>
+
+        <div class="recommendation">
+            <strong>💡 AI Recommendation</strong>
+            <p>{{ overall_feedback }}</p>
+        </div>
+    </div>
+
+    <!-- PERFORMANCE BREAKDOWN -->
+    <div class="section">
+        <h2>📈 Performance Breakdown</h2>
+
+        {% if areas %}
+            {% for area in areas %}
+            <div class="area-card">
+                <div class="area-top">
+                    <span>{{ area.name }}</span>
+                    <span>{{ area.score }}/{{ area.max }}</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"
+                         style="width: {{ area.percent }}%;"></div>
+                </div>
+
+                <span class="status">{{ area.status }}</span>
+
+                <p style="margin-top:10px;color:#64748b;">
+                    {{ area.percent }}% performance
+                </p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-message">
+                Performance breakdown is not available.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- STRENGTHS AND WEAK AREAS -->
+    <div class="section">
+        <h2>🎯 Strengths & Areas to Improve</h2>
+
+        <div class="info-grid">
+
+            <div class="info-card strength">
+                <h3>✅ Your Strengths</h3>
+
+                {% if strong_areas %}
+                    <ul>
+                    {% for item in strong_areas %}
+                        <li>{{ item.name }}</li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty-message">
+                        Keep practising to build your strengths.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="info-card weakness">
+                <h3>⚡ Areas to Improve</h3>
+
+                {% if weak_areas %}
+                    <ul>
+                    {% for item in weak_areas %}
+                        <li>{{ item.name }}</li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty-message">
+                        Great! No major improvement areas identified.
+                    </p>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    <!-- IMPROVEMENT PLAN -->
+    <div class="section">
+        <h2>🚀 Personalized Improvement Plan</h2>
+
+        {% if actions %}
+            {% for action in actions %}
+                <div class="plan-card">
+                    <p>{{ action }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-message">
+                Your improvement plan will appear here.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- PRACTICE SUGGESTIONS -->
+    <div class="section">
+        <h2>💡 Practice Suggestions</h2>
+
+        {% if suggestions %}
+            {% for suggestion in suggestions %}
+                <div class="suggestion-card">
+                    <h3>{{ suggestion.area }}</h3>
+
+                    <ul>
+                        {% for tip in suggestion.tips %}
+                            <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-message">
+                Practice suggestions will appear here.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- PROGRESS TRACKING -->
+    <div class="section">
+        <h2>📅 Progress Tracking</h2>
+
+        {% if progress and progress.has_previous %}
+
+            <div class="progress-summary">
+                <div>
+                    <h3>Previous Performance Comparison</h3>
+                    <p>
+                        Previous Score:
+                        <strong>{{ progress.previous_score }}/100</strong>
+                    </p>
+                </div>
+
+                {% if progress.trend == "up" %}
+                    <span class="trend">↗ Improvement</span>
+                {% elif progress.trend == "down" %}
+                    <span class="trend down">↘ Decrease</span>
+                {% else %}
+                    <span class="trend same">→ No Change</span>
+                {% endif %}
+            </div>
+
+            <div class="change-grid">
+
+                <div class="change-item">
+                    <p>Overall Score Change</p>
+
+                    {% if progress.change > 0 %}
+                        <strong class="positive">
+                            +{{ progress.change }}
+                        </strong>
+                    {% elif progress.change < 0 %}
+                        <strong class="negative">
+                            {{ progress.change }}
+                        </strong>
+                    {% else %}
+                        <strong class="neutral">0</strong>
+                    {% endif %}
+                </div>
+
+                <div class="change-item">
+                    <p>Posture Change</p>
+
+                    {% if progress.posture_change > 0 %}
+                        <strong class="positive">
+                            +{{ progress.posture_change }}
+                        </strong>
+                    {% elif progress.posture_change < 0 %}
+                        <strong class="negative">
+                            {{ progress.posture_change }}
+                        </strong>
+                    {% else %}
+                        <strong class="neutral">0</strong>
+                    {% endif %}
+                </div>
+
+                <div class="change-item">
+                    <p>Eye Contact Change</p>
+
+                    {% if progress.eye_change > 0 %}
+                        <strong class="positive">
+                            +{{ progress.eye_change }}
+                        </strong>
+                    {% elif progress.eye_change < 0 %}
+                        <strong class="negative">
+                            {{ progress.eye_change }}
+                        </strong>
+                    {% else %}
+                        <strong class="neutral">0</strong>
+                    {% endif %}
+                </div>
+
+                <div class="change-item">
+                    <p>Hand Gesture Change</p>
+
+                    {% if progress.gesture_change > 0 %}
+                        <strong class="positive">
+                            +{{ progress.gesture_change }}
+                        </strong>
+                    {% elif progress.gesture_change < 0 %}
+                        <strong class="negative">
+                            {{ progress.gesture_change }}
+                        </strong>
+                    {% else %}
+                        <strong class="neutral">0</strong>
+                    {% endif %}
+                </div>
+
+                <div class="change-item">
+                    <p>Current Overall Score</p>
+                    <strong class="neutral">
+                        {{ overall_score }}/100
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="recommendation">
+                <strong>📌 Progress Insight</strong>
+
+                {% if progress.trend == "up" %}
+                    <p>Your overall score has improved compared with your previous analysis. Keep practising consistently!</p>
+                {% elif progress.trend == "down" %}
+                    <p>Your score is lower than your previous analysis. Review your feedback and continue practising.</p>
+                {% else %}
+                    <p>Your overall score remains the same. Continue practising to make further progress.</p>
+                {% endif %}
+            </div>
+
+        {% else %}
+
+            <div class="empty-message">
+                <strong>🌱 Your progress journey starts here!</strong>
+
+                <p style="margin-top:8px;">
+                    This is your first recorded comparison.
+                    Complete another analysis to see your score changes
+                    and track your improvement over time.
+                </p>
+            </div>
+
+        {% endif %}
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+        <button class="print-btn" onclick="window.print()">
+            🖨️ Print / Save PDF
+        </button>
+
+        <button class="back-btn"
+                onclick="window.location.href='/history'">
+            ← Back to History
+        </button>
+
+    </div>
+
+</div>
+
+<footer>BodyWise AI © 2026</footer>
+
+</div>
+
+</body>
+</html>

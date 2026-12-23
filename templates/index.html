@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BodyWise AI | AI Body Language Analyzer</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:#050a14;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    height:74px;
+    padding:0 7%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+
+    z-index:1000;
+
+    background:rgba(5,10,20,.86);
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(148,163,184,.10);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+
+    font-size:21px;
+    font-weight:700;
+}
+
+.logo-box{
+    width:39px;
+    height:39px;
+
+    border-radius:11px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #06b6d4
+    );
+
+    font-size:14px;
+    font-weight:800;
+
+    box-shadow:0 0 25px rgba(37,99,235,.3);
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.nav-links a{
+    color:#94a3b8;
+    text-decoration:none;
+
+    font-size:14px;
+
+    transition:.25s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.login-btn{
+    padding:9px 20px;
+
+    border:1px solid #334155;
+    border-radius:8px;
+
+    color:#e2e8f0 !important;
+}
+
+.login-btn:hover{
+    background:#111c2f;
+    border-color:#3b82f6;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+
+    padding:130px 7% 70px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:70px;
+
+    position:relative;
+
+    background:
+        radial-gradient(
+            circle at 75% 40%,
+            rgba(37,99,235,.18),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(6,182,212,.07),
+            transparent 28%
+        ),
+        #050a14;
+}
+
+.hero-content{
+    position:relative;
+    z-index:5;
+}
+
+/* ================= BADGE ================= */
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    background:rgba(37,99,235,.08);
+
+    border:1px solid rgba(59,130,246,.25);
+
+    color:#60a5fa;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin-bottom:25px;
+}
+
+.badge-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:0 0 12px #22c55e;
+}
+
+/* ================= HERO TITLE ================= */
+
+.hero h1{
+    font-size:clamp(45px,5vw,70px);
+
+    line-height:1.05;
+
+    letter-spacing:-3px;
+
+    max-width:700px;
+
+    margin-bottom:24px;
+}
+
+.gradient{
+    background:linear-gradient(
+        90deg,
+        #60a5fa,
+        #22d3ee
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text{
+    max-width:590px;
+
+    color:#8fa0b7;
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    margin-bottom:30px;
+}
+
+/* ================= UNIQUE START BUTTON ================= */
+
+.start-btn{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:14px 21px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0891b2
+        );
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    box-shadow:
+        0 12px 35px rgba(37,99,235,.25);
+
+    transition:.3s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.start-btn::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.18),
+        transparent
+    );
+
+    transition:.5s;
+}
+
+.start-btn:hover::before{
+    left:100%;
+}
+
+.start-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 45px rgba(37,99,235,.35);
+}
+
+.start-icon{
+    width:25px;
+    height:25px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    font-size:12px;
+}
+
+.small-note{
+    margin-top:18px;
+
+    color:#475569;
+
+    font-size:11px;
+}
+
+/* ================= AI VISUAL ================= */
+
+.visual{
+    display:flex;
+
+    justify-content:center;
+
+    position:relative;
+
+    z-index:3;
+}
+
+.ai-card{
+    width:455px;
+
+    padding:18px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c1628,
+            #07101e
+        );
+
+    border:1px solid rgba(96,165,250,.20);
+
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.5);
+
+    position:relative;
+}
+
+/* ================= CARD HEADER ================= */
+
+.card-top{
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    border-bottom:1px solid #1a283c;
+
+    margin-bottom:15px;
+}
+
+.card-title{
+    font-size:13px;
+
+    font-weight:600;
+
+    color:#e2e8f0;
+}
+
+.ai-status{
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#4ade80;
+
+    font-size:9px;
+
+    font-weight:700;
+}
+
+.status-dot{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:0 0 9px #22c55e;
+}
+
+/* ================= SCAN AREA ================= */
+
+.scan{
+    height:280px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:13px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #102444,
+            #07101d 70%
+        );
+
+    border:1px solid #193451;
+}
+
+.scan-grid{
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(56,189,248,.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(56,189,248,.045) 1px,
+            transparent 1px
+        );
+
+    background-size:30px 30px;
+}
+
+/* ================= SCANNING BEAM ================= */
+
+.scan-beam{
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #22d3ee,
+        transparent
+    );
+
+    box-shadow:0 0 15px #22d3ee;
+
+    animation:beam 3.5s linear infinite;
+
+    z-index:5;
+}
+
+@keyframes beam{
+
+    0%{
+        top:-2px;
+    }
+
+    50%{
+        top:100%;
+    }
+
+    100%{
+        top:-2px;
+    }
+
+}
+
+/* ================= SKELETON ================= */
+
+.skeleton{
+    position:absolute;
+
+    left:50%;
+    top:18px;
+
+    width:180px;
+    height:245px;
+
+    transform:translateX(-50%);
+}
+
+.sk-head{
+    position:absolute;
+
+    width:48px;
+    height:48px;
+
+    left:66px;
+    top:3px;
+
+    border:2px solid #38bdf8;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 15px rgba(56,189,248,.5);
+}
+
+.sk-neck{
+    position:absolute;
+
+    width:2px;
+    height:18px;
+
+    left:89px;
+    top:50px;
+
+    background:#38bdf8;
+}
+
+.sk-shoulder{
+    position:absolute;
+
+    width:105px;
+    height:2px;
+
+    left:37px;
+    top:68px;
+
+    background:#38bdf8;
+
+    box-shadow:0 0 10px #38bdf8;
+}
+
+.sk-body{
+    position:absolute;
+
+    width:2px;
+    height:110px;
+
+    left:89px;
+    top:68px;
+
+    background:#38bdf8;
+
+    box-shadow:0 0 10px #38bdf8;
+}
+
+.sk-arm-left,
+.sk-arm-right{
+    position:absolute;
+
+    width:2px;
+    height:86px;
+
+    top:68px;
+
+    background:#38bdf8;
+
+    transform-origin:top center;
+}
+
+.sk-arm-left{
+    left:40px;
+
+    transform:rotate(23deg);
+}
+
+.sk-arm-right{
+    left:140px;
+
+    transform:rotate(-23deg);
+}
+
+.sk-leg-left,
+.sk-leg-right{
+    position:absolute;
+
+    width:2px;
+    height:95px;
+
+    top:178px;
+
+    background:#38bdf8;
+
+    transform-origin:top center;
+}
+
+.sk-leg-left{
+    left:89px;
+
+    transform:rotate(14deg);
+}
+
+.sk-leg-right{
+    left:89px;
+
+    transform:rotate(-14deg);
+}
+
+/* ================= JOINTS ================= */
+
+.joint{
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#67e8f9;
+
+    box-shadow:0 0 12px #22d3ee;
+
+    z-index:3;
+}
+
+.j1{
+    left:86px;
+    top:63px;
+}
+
+.j2{
+    left:35px;
+    top:64px;
+}
+
+.j3{
+    right:35px;
+    top:64px;
+}
+
+.j4{
+    left:86px;
+    top:174px;
+}
+
+/* ================= LABELS ================= */
+
+.scan-label{
+    position:absolute;
+
+    padding:6px 9px;
+
+    background:rgba(5,15,28,.92);
+
+    border:1px solid #2563eb;
+
+    color:#93c5fd;
+
+    font-size:8px;
+
+    letter-spacing:.7px;
+
+    border-radius:5px;
+
+    z-index:8;
+}
+
+.label-posture{
+    left:16px;
+    top:95px;
+}
+
+.label-eye{
+    right:15px;
+    top:55px;
+}
+
+.label-gesture{
+    right:15px;
+    bottom:50px;
+}
+
+.camera-text{
+    position:absolute;
+
+    left:15px;
+    bottom:13px;
+
+    color:#475569;
+
+    font-size:9px;
+
+    z-index:8;
+}
+
+/* ================= METRICS ================= */
+
+.metrics{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:8px;
+
+    margin-top:13px;
+}
+
+.metric{
+    padding:11px;
+
+    background:#091423;
+
+    border:1px solid #18263a;
+
+    border-radius:8px;
+}
+
+.metric-title{
+    font-size:8px;
+
+    color:#64748b;
+
+    margin-bottom:5px;
+}
+
+.metric-score{
+    font-size:16px;
+
+    font-weight:700;
+
+    color:#e2e8f0;
+}
+
+.bar{
+    height:3px;
+
+    background:#1e293b;
+
+    margin-top:7px;
+
+    border-radius:4px;
+
+    overflow:hidden;
+}
+
+.bar span{
+    display:block;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #22d3ee
+    );
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+    padding:75px 7%;
+
+    background:#070e1b;
+
+    border-top:1px solid #111c2e;
+
+    text-align:center;
+}
+
+.intro-label{
+    color:#38bdf8;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:13px;
+}
+
+.intro h2{
+    font-size:35px;
+
+    letter-spacing:-1px;
+
+    margin-bottom:13px;
+}
+
+.intro p{
+    max-width:650px;
+
+    margin:auto;
+
+    color:#64748b;
+
+    line-height:1.7;
+
+    font-size:14px;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:95px 7%;
+
+    background:#070e1b;
+}
+
+.section-heading{
+    max-width:650px;
+
+    margin-bottom:40px;
+}
+
+.section-label{
+    color:#38bdf8;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-size:37px;
+
+    letter-spacing:-1px;
+
+    margin-bottom:12px;
+}
+
+.section-heading p{
+    color:#64748b;
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+.feature-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+}
+
+.feature{
+    padding:28px;
+
+    background:#0a1424;
+
+    border:1px solid #17263a;
+
+    border-radius:14px;
+
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-5px);
+
+    border-color:#2563eb;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.2);
+}
+
+.feature-no{
+    color:#334155;
+
+    font-size:11px;
+
+    margin-bottom:20px;
+}
+
+.feature-icon{
+    width:45px;
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:10px;
+
+    background:#0d2340;
+
+    color:#38bdf8;
+
+    font-size:21px;
+
+    margin-bottom:18px;
+}
+
+.feature h3{
+    font-size:17px;
+
+    margin-bottom:9px;
+}
+
+.feature p{
+    color:#64748b;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+/* ================= MODES ================= */
+
+.modes{
+    padding:95px 7%;
+
+    background:#050a14;
+}
+
+.mode-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+}
+
+.mode{
+    padding:30px;
+
+    border-radius:15px;
+
+    background:#091321;
+
+    border:1px solid #17263a;
+
+    display:flex;
+
+    gap:20px;
+
+    transition:.3s;
+}
+
+.mode:hover{
+    border-color:#2563eb;
+
+    transform:translateY(-3px);
+}
+
+.mode-icon{
+    width:52px;
+    height:52px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:#0d2340;
+
+    color:#60a5fa;
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.mode h3{
+    font-size:17px;
+
+    margin-bottom:8px;
+}
+
+.mode p{
+    color:#64748b;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+/* ================= WORKFLOW ================= */
+
+.workflow{
+    padding:95px 7%;
+
+    background:#070e1b;
+}
+
+.steps{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+}
+
+.step{
+    padding:23px;
+
+    border-left:1px solid #1e293b;
+}
+
+.step-no{
+    color:#38bdf8;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:17px;
+}
+
+.step h3{
+    font-size:16px;
+
+    margin-bottom:8px;
+}
+
+.step p{
+    color:#64748b;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+/* ================= FINAL CTA ================= */
+
+.cta{
+    margin:25px 7% 75px;
+
+    padding:70px 25px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    border:1px solid #1d3857;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(37,99,235,.20),
+            transparent 55%
+        ),
+        #081120;
+}
+
+.cta-label{
+    color:#38bdf8;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:14px;
+}
+
+.cta h2{
+    font-size:36px;
+
+    letter-spacing:-1.2px;
+
+    margin-bottom:12px;
+}
+
+.cta p{
+    max-width:560px;
+
+    margin:0 auto 28px;
+
+    color:#64748b;
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+.cta-actions{
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.explore-btn{
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:14px 22px;
+
+    border:1px solid #263852;
+
+    border-radius:9px;
+
+    color:#94a3b8;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.25s;
+}
+
+.explore-btn:hover{
+    color:white;
+
+    border-color:#3b82f6;
+
+    background:#0c1a2e;
+
+    transform:translateY(-2px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:25px 7%;
+
+    border-top:1px solid #111c2e;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    color:#475569;
+
+    font-size:12px;
+}
+
+footer strong{
+    color:#94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    .hero{
+        grid-template-columns:1fr;
+
+        padding-top:125px;
+
+        text-align:center;
+    }
+
+    .hero-text{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .visual{
+        margin-top:20px;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:650px){
+
+    nav{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        gap:8px;
+    }
+
+    .nav-links a:not(.login-btn){
+        display:none;
+    }
+
+    .hero{
+        padding-left:5%;
+        padding-right:5%;
+    }
+
+    .hero h1{
+        font-size:43px;
+
+        letter-spacing:-1.5px;
+    }
+
+    .ai-card{
+        width:100%;
+    }
+
+    .metrics{
+        gap:5px;
+    }
+
+    .metric{
+        padding:8px;
+    }
+
+    .metric-score{
+        font-size:13px;
+    }
+
+    .mode-grid{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .cta{
+        margin-left:5%;
+        margin-right:5%;
+    }
+
+    .cta-actions{
+        flex-direction:column;
+    }
+
+    .cta-actions a{
+        width:100%;
+        max-width:240px;
+    }
+
+    footer{
+        flex-direction:column;
+
+        gap:8px;
+
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-box">
+            BW
+        </div>
+
+        Body<span>Wise AI</span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="#features">
+            Features
+        </a>
+
+        <a href="#modes">
+            Modes
+        </a>
+
+        <a href="#workflow">
+            How It Works
+        </a>
+
+        <a href="/login" class="login-btn">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="badge">
+
+            <span class="badge-dot"></span>
+
+            AI-POWERED BODY LANGUAGE ANALYSIS
+
+        </div>
+
+
+        <h1>
+
+            Understand your body.
+
+            <br>
+
+            <span class="gradient">
+                Improve your presence.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-text">
+
+            BodyWise AI analyzes posture, eye contact
+            and hand gestures using computer vision.
+            Practice for interviews and presentations,
+            receive instant feedback and understand
+            how your body communicates.
+
+        </p>
+
+
+        <!-- MAIN ACTION -->
+
+        <a href="/login" class="start-btn">
+
+            <span class="start-icon">
+                ✦
+            </span>
+
+            Start AI Analysis
+
+            <span>
+                →
+            </span>
+
+        </a>
+
+
+        <div class="small-note">
+
+            Real-time analysis • Personalized feedback • Performance history
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= AI VISUAL ================= -->
+
+    <div class="visual">
+
+
+        <div class="ai-card">
+
+
+            <div class="card-top">
+
+                <div class="card-title">
+                    BodyWise AI / Live Analysis
+                </div>
+
+                <div class="ai-status">
+
+                    <span class="status-dot"></span>
+
+                    SYSTEM READY
+
+                </div>
+
+            </div>
+
+
+            <div class="scan">
+
+
+                <div class="scan-grid"></div>
+
+                <div class="scan-beam"></div>
+
+
+                <div class="skeleton">
+
+                    <div class="sk-head"></div>
+
+                    <div class="sk-neck"></div>
+
+                    <div class="sk-shoulder"></div>
+
+                    <div class="sk-body"></div>
+
+                    <div class="sk-arm-left"></div>
+
+                    <div class="sk-arm-right"></div>
+
+                    <div class="sk-leg-left"></div>
+
+                    <div class="sk-leg-right"></div>
+
+
+                    <div class="joint j1"></div>
+                    <div class="joint j2"></div>
+                    <div class="joint j3"></div>
+                    <div class="joint j4"></div>
+
+                </div>
+
+
+                <div class="scan-label label-posture">
+                    POSTURE
+                </div>
+
+                <div class="scan-label label-eye">
+                    EYE CONTACT
+                </div>
+
+                <div class="scan-label label-gesture">
+                    GESTURE
+                </div>
+
+
+                <div class="camera-text">
+                    COMPUTER VISION • LANDMARK TRACKING
+                </div>
+
+
+            </div>
+
+
+            <div class="metrics">
+
+
+                <div class="metric">
+
+                    <div class="metric-title">
+                        POSTURE
+                    </div>
+
+                    <div class="metric-score">
+                        36 / 40
+                    </div>
+
+                    <div class="bar">
+                        <span style="width:90%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-title">
+                        EYE CONTACT
+                    </div>
+
+                    <div class="metric-score">
+                        27 / 30
+                    </div>
+
+                    <div class="bar">
+                        <span style="width:90%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-title">
+                        GESTURES
+                    </div>
+
+                    <div class="metric-score">
+                        24 / 30
+                    </div>
+
+                    <div class="bar">
+                        <span style="width:80%"></span>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="intro">
+
+    <div class="intro-label">
+        WHY BODYWISE AI
+    </div>
+
+    <h2>
+        Your communication is more than words.
+    </h2>
+
+    <p>
+
+        BodyWise AI helps you understand the
+        non-verbal signals you use while speaking,
+        so you can practice with greater awareness
+        and confidence.
+
+    </p>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features" id="features">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            CORE ANALYSIS
+        </div>
+
+        <h2>
+            Three signals. One complete analysis.
+        </h2>
+
+        <p>
+
+            The system focuses on the key body-language
+            components used during interviews and presentations.
+
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature">
+
+            <div class="feature-no">
+                01
+            </div>
+
+            <div class="feature-icon">
+                ◉
+            </div>
+
+            <h3>
+                Posture Analysis
+            </h3>
+
+            <p>
+
+                Detect shoulder alignment, body leaning,
+                orientation and overall posture stability.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-no">
+                02
+            </div>
+
+            <div class="feature-icon">
+                ◎
+            </div>
+
+            <h3>
+                Eye Contact
+            </h3>
+
+            <p>
+
+                Analyze eye direction and identify when
+                your attention moves away from the camera.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-no">
+                03
+            </div>
+
+            <div class="feature-icon">
+                ⟡
+            </div>
+
+            <h3>
+                Gesture Analysis
+            </h3>
+
+            <p>
+
+                Monitor hand movement and provide feedback
+                for controlled and natural gestures.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= MODES ================= -->
+
+<section class="modes" id="modes">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            PRACTICE MODES
+        </div>
+
+        <h2>
+            Designed for real situations.
+        </h2>
+
+        <p>
+
+            Practice your body language based on
+            the situation you are preparing for.
+
+        </p>
+
+    </div>
+
+
+    <div class="mode-grid">
+
+
+        <div class="mode">
+
+            <div class="mode-icon">
+                IV
+            </div>
+
+            <div>
+
+                <h3>
+                    Interview Mode
+                </h3>
+
+                <p>
+
+                    Focus on confident posture, consistent
+                    eye contact and controlled gestures while
+                    preparing for interviews.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="mode">
+
+            <div class="mode-icon">
+                PR
+            </div>
+
+            <div>
+
+                <h3>
+                    Presentation Mode
+                </h3>
+
+                <p>
+
+                    Practice audience-facing posture,
+                    natural hand movement and confident
+                    presentation behaviour.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= WORKFLOW ================= -->
+
+<section class="workflow" id="workflow">
+
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            WORKFLOW
+        </div>
+
+        <h2>
+            From practice to feedback.
+        </h2>
+
+        <p>
+
+            A simple process that lets you practice,
+            analyze and track your progress.
+
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-no">
+                STEP 01
+            </div>
+
+            <h3>
+                Login
+            </h3>
+
+            <p>
+                Access your BodyWise AI account.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-no">
+                STEP 02
+            </div>
+
+            <h3>
+                Choose Mode
+            </h3>
+
+            <p>
+                Select Interview or Presentation practice.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-no">
+                STEP 03
+            </div>
+
+            <h3>
+                Start Camera
+            </h3>
+
+            <p>
+                Allow camera access and begin the analysis.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-no">
+                STEP 04
+            </div>
+
+            <h3>
+                Review Results
+            </h3>
+
+            <p>
+                View scores, feedback, history and report.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL CTA ================= -->
+
+<section class="cta">
+
+
+    <div class="cta-label">
+        BODYWISE AI
+    </div>
+
+
+    <h2>
+        Turn body language into confidence.
+    </h2>
+
+
+    <p>
+
+        Practice smarter. Understand your signals.
+        Improve your interview and presentation presence.
+
+    </p>
+
+
+    <div class="cta-actions">
+
+
+        <a href="/login" class="start-btn">
+
+            <span class="start-icon">
+                ✦
+            </span>
+
+            Enter BodyWise AI
+
+            <span>
+                →
+            </span>
+
+        </a>
+
+
+        <a href="#features" class="explore-btn">
+
+            Explore Features
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+
+    <div>
+
+        <strong>
+            BodyWise AI
+        </strong>
+
+        — AI-Based Body Language Analyzer
+
+    </div>
+
+
+    <div>
+
+        MCA Final Year Project • 2026
+
+    </div>
+
+
+</footer>
+
+
+</body>
+
+</html>
