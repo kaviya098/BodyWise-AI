@@ -1,79 +1,62 @@
 # BodyWise AI – AI-Based Body Language Analyzer
 
-### AI-Based Body Language Analyzer for Interview and Presentation Skills
+An AI-powered Body Language Analysis and Smart Assistant system designed to help users improve their posture, eye contact, gestures, confidence, interview skills, and presentation performance.
 
-## 📌 About the Project
+## Project Overview
 
-BodyWise AI is an AI-powered web application designed to analyze body language during interviews and presentations. It helps users improve their communication skills, confidence, posture, eye contact, and hand gestures through automated analysis and feedback.
+BodyWise AI analyzes body language and provides personalized feedback and improvement suggestions to help users develop effective communication skills.
 
-## 🎯 Objectives
+## Features
 
-- Improve interview and presentation skills.
-- Analyze body posture.
-- Evaluate eye contact.
-- Monitor hand gestures.
-- Generate an overall performance score.
-- Provide personalized feedback.
-
-## ✨ Key Features
-
-- User Registration and Login
-- Interactive Dashboard
-- Real-Time Camera Access
-- Body Posture Analysis
+- AI-Based Body Language Analysis
+- Posture Analysis
 - Eye Contact Analysis
 - Hand Gesture Analysis
-- Overall Performance Score (100)
-- Detailed Analysis Report
-- Analysis History
-- AI Chatbot Assistant
+- Overall Performance Score
+- Personalized Improvement Report
+- AI Smart Assistant Chatbot
+- Interview Preparation Support
+- Presentation Skills Coaching
+- Progress Tracking
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Flask
+- MySQL
 - HTML
 - CSS
 - JavaScript
-- MySQL
-- OpenAI API
+- AI / Machine Learning
 
-## 📊 Performance Analysis
+## Project Screenshots
 
-| Module | Weightage |
-|---|---:|
-| Posture Analysis | 40 |
-| Eye Contact Analysis | 30 |
-| Hand Gesture Analysis | 30 |
-| **Overall Score** | **100** |
+Screenshots of the BodyWise AI application are available in the `screenshots` folder.
 
-## 📁 Project Structure
+## Installation
 
-```text
-BodyWise-AI/
-│
-├── static/
-├── templates/
-├── app.py
-├── chatbot.py
-├── .gitignore
-└── README.md
+1. Clone this repository.
+2. Install the required Python packages.
+
+```bash
+pip install -r requirements.txt
 ```
 
-## 🚀 Project Goal
+3. Configure the MySQL database.
+4. Run the Flask application.
 
-The main goal of BodyWise AI is to help students, job seekers, and professionals develop confident body language and improve their interview and presentation performance.
+```bash
+python app.py
+```
 
-## 👩‍💻 Developer
+## Project Purpose
 
-**Kaviya Dharshini S**
+To help users understand their body language, improve communication skills, and build confidence during interviews and presentations.
 
-MCA Final Year Student
+## Author
 
-GitHub: https://github.com/kaviya098
+Kaviya
 
-LinkedIn: https://www.linkedin.com/in/kaviya-dharshini-s-16aa6b356
+## Project Status
 
----
-
-⭐ If you find this project interesting, feel free to explore the repository!
+Completed – Academic Project
