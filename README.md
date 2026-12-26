@@ -31,19 +31,31 @@ BodyWise AI analyzes body language and provides personalized feedback and improv
 
 ## Project Screenshots
 
-Screenshots of the BodyWise AI application are available in the `screenshots` folder.
+All 19 screenshots of the BodyWise AI application are available in the [Screenshots Folder](screenshots/).
 
 ## Installation
 
 1. Clone this repository.
-2. Install the required Python packages.
+
+```bash
+git clone https://github.com/kaviya098/BodyWise-AI.git
+```
+
+2. Navigate to the project folder.
+
+```bash
+cd BodyWise-AI
+```
+
+3. Install the required Python packages.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Configure the MySQL database.
-4. Run the Flask application.
+4. Configure the MySQL database.
+
+5. Run the Flask application.
 
 ```bash
 python app.py
